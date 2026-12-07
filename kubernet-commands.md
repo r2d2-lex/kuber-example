@@ -42,10 +42,15 @@ unset KUBECONFIG
 
 
 ```shell
-kubectl api-resources                     # Поддерживаемые API ресурсы кластера:
-kubectl explain limitranges               # Документация по сущностям:
-kubectl describe pod nginx                # Дополнительная информация о сущности
-kubectl logs nginx                        # Логи приложения
-kubectl exec -it nginx -- bash            # exec в container
-kubectl port-forward nginx 8080:80        # Проксированием портов на локальную машину, откуда запускается команда kubectl
+kubectl api-resources                       # Поддерживаемые API ресурсы кластера:
+kubectl explain limitranges                 # Документация по сущностям:
+kubectl describe pod nginx                  # Дополнительная информация о сущности
+kubectl logs nginx                          # Логи приложения
+kubectl exec -it nginx -- bash              # exec в container
+kubectl port-forward nginx 8080:80          # Проксированием портов на локальную машину, откуда запускается команда kubectl
+kubectl port-forward service/nginx 8080:80  # Проксированием портов на локальную машину, откуда запускается команда kubectl через service
+kubectl get endpoints nginx                 # Service — стабильная точка входа, а Endpoints — его текущие backend-адреса
+kubectl get persistentvolumeclaim           # Информация по persistentvolumeclaim
+kubectl get persistentvolume                # Информация по persistentvolume
+kubectl get pv,pvc                          # Предидущие две команды
 ```
