@@ -1,0 +1,11 @@
+---
+kind: Endpoints
+apiVersion: v1
+metadata:
+  name: nginx # тут имя должно совпадать с именем Service для связки
+subsets:
+  - addresses:
+        - ip: 10.244.1.4
+    ports:
+      - port: 80
+        name: nginx
