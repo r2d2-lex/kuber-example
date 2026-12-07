@@ -40,7 +40,12 @@ kubectl get nodes
 unset KUBECONFIG
 ```
 
-Поддерживаемые API ресурсы кластера:
+
 ```shell
-kubectl api-resources
+kubectl api-resources                     # Поддерживаемые API ресурсы кластера:
+kubectl explain limitranges               # Документация по сущностям:
+kubectl describe pod nginx                # Дополнительная информация о сущности
+kubectl logs nginx                        # Логи приложения
+kubectl exec -it nginx -- bash            # exec в container
+kubectl port-forward nginx 8080:80        # Проксированием портов на локальную машину, откуда запускается команда kubectl
 ```
