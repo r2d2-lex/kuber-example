@@ -7,13 +7,13 @@ spec:
   capacity:
     storage: 5Gi
   accessModes:
-    - ReadWriteMany
+    - ReadOnlyMany
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
   nfs:
-    server: 192.168.1.10
-    path: /srv/nfs/nginx
-    readOnly: false
+    server: 192.168.3.29
+    path: /mnt/stor1/iso/
+    readOnly: true
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -21,11 +21,12 @@ metadata:
   name: nginx-nfs-pvc
 spec:
   accessModes:
-    - ReadWriteMany
+    - ReadOnlyMany
   storageClassName: ""
   resources:
     requests:
       storage: 5Gi
+  volumeName: nginx-nfs-pv
 ---
 apiVersion: v1
 kind: Pod
