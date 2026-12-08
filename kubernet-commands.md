@@ -54,3 +54,15 @@ kubectl get persistentvolumeclaim           # Информация по persiste
 kubectl get persistentvolume                # Информация по persistentvolume
 kubectl get pv,pvc                          # Предидущие две команды
 ```
+
+
+Создание секретов для тестов
+```shell
+kubectl create secret generic nginx --from-literal=dbname=postgres --from-literal=host=db-postgre --from-literal=password=QWERTY123 --from-literal=username=postgres
+kubectl get secrets 
+kubectl describe secrets nginx
+kubectl get secrets nginx -o jsonpath='{.data}' # Вывод секретов в base64
+{"dbname":"cG9zdGdyZXM=","host":"ZGItcG9zdGdyZQ==","password":"UVdFUlRZMTIz","username":"cG9zdGdyZXM="}
+echo 'cG9zdGdyZXM=' | base64 --decode           # Декодируем base64
+kubectl delete secret nginx
+```
