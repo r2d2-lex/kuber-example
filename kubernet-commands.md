@@ -53,6 +53,7 @@ kubectl get endpoints nginx                 # Service — стабильная �
 kubectl get persistentvolumeclaim           # Информация по persistentvolumeclaim
 kubectl get persistentvolume                # Информация по persistentvolume
 kubectl get pv,pvc                          # Предидущие две команды
+kubectl get all                             # Просмотр всех сущностей
 ```
 
 

@@ -1,0 +1,40 @@
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: zpanel-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: zpanel-backend
+  template:
+    metadata:
+      labels:
+        app: zpanel-backend
+    spec:
+      containers:
+        - image: linuxdev:5050/root/zpanel:latest
+          name: zpanel-backend
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: zpanel-backend
+              containerPort: 8080
+      imagePullSecrets:
+        - name: docker-config-secret
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zpanel-backend
+  labels:
+    app: zpanel-backend
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app: zpanel-backend
