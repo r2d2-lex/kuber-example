@@ -1,0 +1,22 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hello-with-cron
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Allow
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 100
+      template:
+        spec:
+          containers:
+          - name: testcronjob
+            image: busybox
+            args:
+              - /bin/sh
+              - -c
+              -  date; echo Hello CronJob!
+          restartPolicy: Never
