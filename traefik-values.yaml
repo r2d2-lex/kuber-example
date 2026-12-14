@@ -1,0 +1,18 @@
+service:
+  enabled: true
+  spec:
+    type: NodePort
+
+ports:
+  web:
+    nodePort: 30080
+  websecure:
+    nodePort: 30443
+
+ingressClass:
+  enabled: true
+  name: traefik
+
+providers:
+  kubernetesIngress:
+    enabled: true

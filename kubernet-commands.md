@@ -67,3 +67,24 @@ kubectl get secrets nginx -o jsonpath='{.data}' # Вывод секретов в
 echo 'cG9zdGdyZXM=' | base64 --decode           # Декодируем base64
 kubectl delete secret nginx
 ```
+
+Установка Helm:
+```shell
+sudo apt update
+sudo apt install -y curl ca-certificates
+cd /tmp
+curl -fLO https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz
+curl -fLO https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz.sha256sum
+sha256sum -c helm-v4.3.3-linux-amd64.tar.gz.sha256sum
+tar -xzf helm-v4.3.3-linux-amd64.tar.gz
+sudo install -m 0755 linux-amd64/helm /usr/local/bin/helm
+helm version --short
+```
+
+Установка Ingress контроллера на основе Traefik:
+```shell
+helm upgrade --install traefik traefik/traefik \
+  --namespace traefik \
+  --create-namespace \
+  --values traefik-values.yaml
+```
