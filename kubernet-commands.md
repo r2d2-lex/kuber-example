@@ -54,6 +54,8 @@ kubectl get persistentvolumeclaim           # Информация по persiste
 kubectl get persistentvolume                # Информация по persistentvolume
 kubectl get pv,pvc                          # Предидущие две команды
 kubectl get all                             # Просмотр всех сущностей
+kubectl get deployments.apps traefik -n traefik -o yaml > deployment_traefik.yml # Экспорт сущности deployments.apps/traefik в yaml файл
+kubectl get pod traefik -n traefik -o yaml > pod_traefik.yml                     # Экспорт сущности pod/traefik в yaml файл
 ```
 
 
