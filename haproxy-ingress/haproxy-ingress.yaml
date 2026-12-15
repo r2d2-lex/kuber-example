@@ -180,6 +180,17 @@ spec:
           containerPort: 8080
         - name: https
           containerPort: 8443
+
+        - name: http
+          port: 80
+          protocol: TCP
+          targetPort: 8080
+          nodePort: 30081
+        - name: https
+          port: 443
+          protocol: TCP
+          targetPort: 8443
+          nodePort: 30444
 #        - name: stat
 #          containerPort: 1024
         env:
