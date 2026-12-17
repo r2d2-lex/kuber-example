@@ -59,6 +59,8 @@ kubectl get pod traefik -n traefik -o yaml > pod_traefik.yml                    
 
 kubectl rollout history deployment zpanel-backend                                # История
 kubectl rollout undo deployment/zpanel-backend --to-revision=2                   # Откатится к истории REVISION=2
+kubectl rollout pause                                                            # притормозить процессы rollout
+kubectl rollout resume                                                           # возобновить процессы rollout
 ```
 
 
