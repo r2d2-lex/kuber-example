@@ -61,6 +61,10 @@ kubectl rollout history deployment zpanel-backend                               
 kubectl rollout undo deployment/zpanel-backend --to-revision=2                   # Откатится к истории REVISION=2
 kubectl rollout pause                                                            # притормозить процессы rollout
 kubectl rollout resume                                                           # возобновить процессы rollout
+
+kubectl scale deployment/zpanel-backend --replicas=3                             # Увеличиваем кол-во подов для deployment
+kubectl autoscale deployment/backend-report --min=3 --max=10 --cpu-percent=80
+
 ```
 
 
