@@ -67,6 +67,11 @@ kubectl autoscale deployment/backend-report --min=3 --max=10 --cpu-percent=80
 
 ```
 
+Установка Metrics API:
+```shell
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+```
+
 
 Создание секретов для тестов
 ```shell
