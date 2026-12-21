@@ -65,6 +65,12 @@ kubectl rollout resume                                                          
 kubectl scale deployment/zpanel-backend --replicas=3                             # Увеличиваем кол-во подов для deployment
 kubectl autoscale deployment/backend-report --min=3 --max=10 --cpu-percent=80
 
+kubectl get nodes --show-labels                              # Отображение меток для Node
+kubectl label nodes k8s-worker1 cpu=highPerformance          # Назначение метки для k8s-worker1 - cpu=highPerformance
+kubectl get nodes -L cpu
+kubectl delete pod nginx && kubectl apply -f first_pod.yml   # Пересоздание pod 
+kubectl label node k8s-worker2 cpu-                          # Удаление метки
+
 ```
 
 Установка Metrics API:
