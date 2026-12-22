@@ -121,6 +121,22 @@ helm history nginx                                              # информа
 helm rollback <name> revision_number                            # Откатимся на 1 релиз (При rollback создаётся новый релиз)
 helm uninstall <name>                                           # Уничтожение релиза 
 kubectl rollout undo                                            # откатить изменения в Kubernetes кластере без сторонних средств
+
+# Положить чарт в репозитарий
+curl -u <username>:<password> http://<host>:<port>/repository/<repository_name>/ --upload-file <package_name>
+# Добавить репозитарий
+helm repo add <helm_repository_name> http://<host>:<port>/repository/<nexus_repository_name>/ --username <username> --password <password>
+helm repo list                                                  # Отобразим подключенные репозитарии
+# без <helm_repository_name> обновить информацию для всех репозиториев
+helm repo update <helm_repository_name>
+
+# Для поиска использует кэш, который создал helm repo update
+# Если не указать <helm_repository_name>, то поиск будет идти по всем подключённым репозиториям
+#  --version для поиска конкретной версии
+helm search repo <helm_repository_name>
+
+$ helm install <helm_repository_name> <chart_name> --version <chart_version>  # установка
+$ helm upgrade <name> <helm_repository_name>/<chart_name>                     # обновление
 ```
 
 Установка Ingress контроллера на основе Traefik:
