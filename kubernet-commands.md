@@ -111,11 +111,16 @@ helm package ./<chart_name>                                     # создать
 helm install <name> ./<chart_name>                              # Установка chart
 helm install --set image.tag=1.21.5 nginx ./nginx-test          # Переопределить переменную 
 helm get all nginx                                              # Поссмотреть информацию о шаблонах и значениях переменных, которые отправил Helm
-helm upgrade nginx ./nginx-test                                # Выпуск нового релиза
+helm upgrade nginx ./nginx-test                                 # Выпуск нового релиза
 
 # Взять текущие переменные, которые использовались в чарте -> поменять значения переменных (если нужно) -> обновить релиз с новыми значениями из файла
 $ helm get values nginx > my.values
-$ helm upgrade nginx./nginx-test --values my.values 
+$ helm upgrade nginx./nginx-test --values my.values
+
+helm history nginx                                              # информация о релизах
+helm rollback <name> revision_number                            # Откатимся на 1 релиз (При rollback создаётся новый релиз)
+helm uninstall <name>                                           # Уничтожение релиза 
+kubectl rollout undo                                            # откатить изменения в Kubernetes кластере без сторонних средств
 ```
 
 Установка Ingress контроллера на основе Traefik:
