@@ -103,6 +103,21 @@ sudo install -m 0755 linux-amd64/helm /usr/local/bin/helm
 helm version --short
 ```
 
+Команды Helm:
+```shell
+helm lint ./<chart-name>                                        # Линтер Helm
+helm template ./<chart_name>                                    # манифест с подставленными переменными
+helm package ./<chart_name>                                     # создать пакет
+helm install <name> ./<chart_name>                              # Установка chart
+helm install --set image.tag=1.21.5 nginx ./nginx-test          # Переопределить переменную 
+helm get all nginx                                              # Поссмотреть информацию о шаблонах и значениях переменных, которые отправил Helm
+helm upgrade nginx ./nginx-test                                # Выпуск нового релиза
+
+# Взять текущие переменные, которые использовались в чарте -> поменять значения переменных (если нужно) -> обновить релиз с новыми значениями из файла
+$ helm get values nginx > my.values
+$ helm upgrade nginx./nginx-test --values my.values 
+```
+
 Установка Ingress контроллера на основе Traefik:
 ```shell
 helm upgrade --install traefik traefik/traefik \
