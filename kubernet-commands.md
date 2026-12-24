@@ -146,3 +146,19 @@ helm upgrade --install traefik traefik/traefik \
   --create-namespace \
   --values traefik-values.yaml
 ```
+
+Создание tls для ArgoCD:
+```shell
+mkdir -p ~/argocd-tls
+cd ~/argocd-tls
+
+openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
+  -keyout argocd.test.key \
+  -out argocd.test.crt \
+  -subj "/CN=argocd.test" \
+  -addext "subjectAltName=DNS:argocd.test"
+  
+kubectl -n argocd create secret tls argocd-ingress-tls \
+--cert=argocd.test.crt \
+--key=argocd.test.key
+```
