@@ -3,8 +3,16 @@ kind: Ingress
 metadata:
   name: argocd
   namespace: argocd
+  annotations:
+    haproxy.org/server-ssl: "true"
+    haproxy.org/ssl-redirect: "true"
+    haproxy.org/ssl-redirect-port: "30444"
 spec:
   ingressClassName: haproxy
+  tls:
+    - hosts:
+        - argocd.test
+      secretName: argocd-ingress-tls
   rules:
     - host: argocd.test
       http:
