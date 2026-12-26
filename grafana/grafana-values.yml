@@ -1,0 +1,6 @@
+persistence:
+  type: pvc
+  enabled: true
+  size: 2Gi
+  # Укажите StorageClass, если в кластере нет класса по умолчанию:
+  storageClassName: standard

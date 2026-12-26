@@ -162,3 +162,11 @@ kubectl -n argocd create secret tls argocd-ingress-tls \
 --cert=argocd.test.crt \
 --key=argocd.test.key
 ```
+
+
+```shell
+helm upgrade --install my-grafana grafana-community/grafana \
+  --namespace monitoring \
+  --values grafana-values.yaml \
+  --wait
+```

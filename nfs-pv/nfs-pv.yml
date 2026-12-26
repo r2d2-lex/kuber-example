@@ -1,0 +1,12 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: nfs-k8s
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: 10.20.0.10
+  share: /opt/nfs/k8s
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+mountOptions:
+  - nfsvers=4.1
