@@ -170,3 +170,29 @@ helm upgrade --install my-grafana grafana-community/grafana \
   --values grafana-values.yaml \
   --wait
 ```
+
+Loki install:
+```shell
+helm repo add grafana-community https://grafana-community.github.io/helm-charts
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+helm search repo grafana-community/loki --versions | head
+helm upgrade --install loki grafana-community/loki \
+  --namespace loki \
+  --create-namespace \
+  --values values-loki.yaml \
+  --wait \
+  --version 22.8.0 \
+  --timeout 10m
+```
+
+Alloy install:
+```shell
+helm upgrade --install alloy grafana/alloy \
+  --namespace logging-agent \
+  --create-namespace \
+  --values values-alloy.yaml \
+  --wait \
+  --timeout 10m
+
+```
