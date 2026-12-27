@@ -4,7 +4,7 @@ metadata:
   name: nfs-k8s
 provisioner: nfs.csi.k8s.io
 parameters:
-  server: 10.20.0.10
+  server: 192.168.0.239
   share: /opt/nfs/k8s
 reclaimPolicy: Retain
 volumeBindingMode: Immediate

@@ -3,4 +3,12 @@ persistence:
   enabled: true
   size: 2Gi
   # Укажите StorageClass, если в кластере нет класса по умолчанию:
-  storageClassName: standard
+  storageClassName: nfs-k8s
+
+ingress:
+  enabled: true
+  ingressClassName: haproxy  # замените на класс из kubectl get ingressclass
+  hosts:
+    - grafana.local   # замените на своё DNS-имя
+  path: /
+  pathType: Prefix
