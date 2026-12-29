@@ -196,3 +196,24 @@ helm upgrade --install alloy grafana/alloy \
   --timeout 10m
 
 ```
+
+Установка Prometheus:
+```shell
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm search repo prometheus-community/kube-prometheus-stack --versions | head
+kubectl create namespace monitoring
+
+helm upgrade --install monitoring \
+  prometheus-community/kube-prometheus-stack \
+  --namespace monitoring \
+  --version 96.11.2 \
+  --values  install-values.yml
+  
+  
+helm upgrade --install monitoring \
+  prometheus-community/kube-prometheus-stack \
+  --namespace monitoring \
+  --version 96.11.2 \
+  -f metrics-store.yml
+```
